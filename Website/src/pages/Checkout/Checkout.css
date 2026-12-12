@@ -1,0 +1,284 @@
+/* =====================================
+   UPI PAYMENT CARD
+===================================== */
+
+.upi-payment-card {
+  width: 100%;
+  padding: 24px !important;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+/* =====================================
+   DESKTOP & LAPTOP
+===================================== */
+
+@media (min-width: 992px) {
+  .upi-payment-card > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'title title'
+      'description description'
+      'qr upi'
+      'footer footer';
+    align-items: center;
+    column-gap: 35px;
+    row-gap: 16px;
+  }
+
+  .upi-payment-card h6 {
+    grid-area: title;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 !important;
+  }
+
+  .upi-payment-card > div > p:first-of-type {
+    grid-area: description;
+    margin: 0 !important;
+    color: var(--text-secondary);
+  }
+
+  .upi-qr-wrapper {
+    grid-area: qr;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 18px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    margin: 0 !important;
+  }
+
+  .upi-qr-image {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .upi-id-section {
+    grid-area: upi;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto !important;
+  }
+
+  .upi-payment-card > div > p:last-child {
+    grid-area: footer;
+    margin: 0 !important;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (min-width: 577px) and (max-width: 991px) {
+  .upi-payment-card {
+    padding: 20px !important;
+  }
+
+  .upi-payment-card > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'title title'
+      'description description'
+      'qr upi'
+      'footer footer';
+    align-items: center;
+    gap: 14px 18px;
+  }
+
+  .upi-payment-card h6 {
+    grid-area: title;
+    margin: 0 !important;
+    font-size: 1rem;
+  }
+
+  .upi-payment-card > div > p:first-of-type {
+    grid-area: description;
+    margin: 0 !important;
+  }
+
+  .upi-qr-wrapper {
+    grid-area: qr;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin: 0 !important;
+  }
+
+  .upi-qr-image {
+    width: 190px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .upi-id-section {
+    grid-area: upi;
+    width: 100%;
+    min-width: 0;
+    margin: 0 auto !important;
+  }
+
+  .upi-payment-card > div > p:last-child {
+    grid-area: footer;
+    margin: 0 !important;
+    text-align: center;
+  }
+}
+
+/* =====================================
+   UNIQUE UPI ID BOX
+===================================== */
+
+.upi-id-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-color);
+  border-radius: 12px;
+  box-sizing: border-box;
+  transition: all 0.25s ease;
+}
+
+.upi-id-box:hover {
+  border-style: solid;
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+.upi-id-value {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  color: var(--text-primary);
+}
+
+.upi-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--bs-primary);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--bs-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.upi-copy-btn:hover {
+  background: var(--wine);
+  color: var(--ivory);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.upi-copy-btn:active {
+  transform: scale(0.96);
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 576px) {
+  .upi-payment-card {
+    padding: 16px !important;
+    border-radius: 12px !important;
+  }
+
+  .upi-payment-card > div {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .upi-payment-card h6 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 !important;
+  }
+
+  .upi-payment-card > div > p:first-of-type {
+    margin: 0 !important;
+    font-size: 0.85rem;
+  }
+
+  .upi-qr-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin: 0 !important;
+  }
+
+  .upi-qr-image {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .upi-id-section {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 !important;
+  }
+
+  .upi-id-box {
+    padding: 10px;
+    gap: 8px;
+    border-radius: 10px;
+  }
+
+  .upi-id-value {
+    font-size: 0.82rem;
+  }
+
+  .upi-copy-btn {
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+
+  .upi-payment-card > div > p:last-child {
+    margin: 0 !important;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+}

@@ -1,0 +1,25 @@
+# Dependencies
+**/node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Build files
+**/dist/
+**/build/
+
+# WhatsApp session
+Backend/.wwebjs_auth/
+Backend/.wwebjs_cache/
+
+# ZIP files
+Website/website.zip
+
+# Logs
+*.log
+
+# System files
+.DS_Store
+Thumbs.db

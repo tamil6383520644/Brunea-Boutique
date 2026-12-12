@@ -1,0 +1,6 @@
+/* Base reset - primary styling lives in src/styles/*.css */
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

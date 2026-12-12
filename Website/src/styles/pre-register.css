@@ -1,0 +1,147 @@
+/* ---------- Pre-register (page + home banner) ---------- */
+
+/* Card image caption: when the piece is expected */
+.prereg-card-eta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.4rem 0.75rem 0.5rem;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.65));
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.prereg-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  display: inline-block;
+}
+
+.prereg-ribbon {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--gold-light);
+  font-size: 0.68rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 0.35em 0.8em;
+  border-radius: 50px;
+}
+.prereg-ribbon.is-hot {
+  background: #8a1c2b;
+  color: #fff;
+}
+
+.prereg-meter {
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(var(--gold-rgb), 0.18);
+  overflow: hidden;
+}
+.prereg-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+  transition: width 0.6s ease;
+}
+.prereg-meter.is-hot > span {
+  background: linear-gradient(90deg, #8a1c2b, #c24b4b);
+}
+
+.prereg-step {
+  text-align: center;
+  padding: 1.25rem;
+}
+.prereg-step i {
+  font-size: 1.6rem;
+  color: var(--gold-deep);
+}
+
+.prereg-chip {
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-primary);
+  border-radius: 50px;
+  padding: 0.35rem 1rem;
+  font-size: 0.85rem;
+  transition: var(--transition-base);
+}
+.prereg-chip[aria-pressed='true'],
+.prereg-chip:hover {
+  border-color: var(--gold);
+  background: rgba(var(--gold-rgb), 0.14);
+}
+
+.prereg-status {
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 0.3em 0.8em;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+.prereg-status.pending { background: rgba(var(--gold-rgb), 0.18); color: var(--gold-deep); }
+.prereg-status.confirmed { background: rgba(13, 110, 253, 0.12); color: #3b6fd8; }
+.prereg-status.arrived { background: rgba(111, 66, 193, 0.14); color: #7d55c7; }
+.prereg-status.delivered { background: rgba(25, 135, 84, 0.14); color: #1e8a5a; }
+.prereg-status.cancelled { background: rgba(220, 53, 69, 0.12); color: #c43b48; }
+
+/* Home banner */
+.prereg-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: linear-gradient(120deg, var(--ink), var(--ink-soft));
+  color: #fff;
+  text-decoration: none;
+  display: block;
+}
+.prereg-banner:hover {
+  color: #fff;
+}
+.prereg-banner-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.prereg-banner-item {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+.prereg-banner-item img,
+.prereg-banner-item .smart-image-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.prereg-banner:hover .prereg-banner-item img {
+  transform: scale(1.05);
+}
+.prereg-banner-item .left {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  background: rgba(23, 19, 15, 0.82);
+  color: var(--gold-light);
+  font-size: 0.68rem;
+  text-align: center;
+  padding: 0.25rem;
+  border-radius: 4px;
+}
+@media (max-width: 575.98px) {
+  .prereg-banner-items {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .prereg-banner-items > :nth-child(3) {
+    display: none;
+  }
+}
