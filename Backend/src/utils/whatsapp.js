@@ -302,6 +302,7 @@ const initWebClient = () => {
       console.warn("[whatsapp-web] Disconnected:", reason);
     });
 
+    console.log("[whatsapp-web] Starting browser initialization...");
     await webClient.initialize();
     return webClient;
   })();
