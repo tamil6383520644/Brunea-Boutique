@@ -242,6 +242,7 @@ const initWebClient = () => {
   webInitPromise = (async () => {
     const { Client, LocalAuth } = require("whatsapp-web.js");
     const qrcode = require("qrcode-terminal");
+    const puppeteer = require("puppeteer");
 
     webClient = new Client({
       authStrategy: new LocalAuth({
@@ -258,9 +259,7 @@ const initWebClient = () => {
 
       puppeteer: {
         headless: true,
-        executablePath:
-          process.env.PUPPETEER_EXECUTABLE_PATH ||
-          "/opt/render/.cache/puppeteer/chrome/linux-146.0.7680.31/chrome-linux64/chrome",
+        executablePath: puppeteer.executablePath(),
         args: [
           "--no-sandbox",
           "--disable-setuid-sandbox",
