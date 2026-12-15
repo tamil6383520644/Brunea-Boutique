@@ -303,13 +303,7 @@ const initWebClient = () => {
     });
 
     console.log("[whatsapp-web] Starting browser initialization...");
-    try {
-      await webClient.initialize();
-      console.log("[whatsapp-web] Browser initialization completed.");
-    } catch (error) {
-      console.error("[whatsapp-web] Browser initialization error:", error);
-      throw error;
-    }
+    await webClient.initialize();
     return webClient;
   })();
 
