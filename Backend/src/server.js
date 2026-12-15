@@ -13,6 +13,25 @@
 
 require("dotenv").config();
 
+const path = require("path");
+const fs = require("fs");
+
+app.get("/whatsapp-qr", (req, res) => {
+  const secret = process.env.WHATSAPP_QR_SECRET;
+
+  if (!secret || req.query.token !== secret) {
+    return res.sendStatus(404);
+  }
+
+  const qrPath = path.join(__dirname, "../whatsapp-qr.png");
+
+  if (!fs.existsSync(qrPath)) {
+    return res.status(404).send("QR code not available");
+  }
+
+  res.sendFile(qrPath);
+});
+
 const app = require("./app");
 const connectDB = require("./config/db");
 

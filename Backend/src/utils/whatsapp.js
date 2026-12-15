@@ -242,6 +242,7 @@ const initWebClient = () => {
   webInitPromise = (async () => {
     const { Client, LocalAuth } = require("whatsapp-web.js");
     const qrcode = require("qrcode-terminal");
+    const QRCode = require("qrcode");
     const puppeteer = require("puppeteer");
 
     const executablePath = await puppeteer.executablePath();
@@ -276,11 +277,33 @@ const initWebClient = () => {
       },
     });
 
-    webClient.on("qr", (qr) => {
+    // webClient.on("qr", (qr) => {
+    //   console.log(
+    //     "\n[whatsapp-web] Scan this QR with your phone WhatsApp → Linked Devices:\n",
+    //   );
+    //   qrcode.generate(qr, { small: true });
+    // });
+
+    webClient.on("qr", async (qr) => {
       console.log(
         "\n[whatsapp-web] Scan this QR with your phone WhatsApp → Linked Devices:\n",
       );
+
       qrcode.generate(qr, { small: true });
+
+      try {
+        const qrImagePath = path.join(__dirname, "../../whatsapp-qr.png");
+
+        await QRCode.toFile(qrImagePath, qr, {
+          width: 700,
+          margin: 4,
+          errorCorrectionLevel: "H",
+        });
+
+        console.log("[whatsapp-web] QR PNG saved:", qrImagePath);
+      } catch (error) {
+        console.error("[whatsapp-web] QR PNG error:", error.message);
+      }
     });
 
     webClient.on("ready", () => {
