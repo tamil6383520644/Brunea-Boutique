@@ -244,6 +244,8 @@ const initWebClient = () => {
     const qrcode = require("qrcode-terminal");
     const puppeteer = require("puppeteer");
 
+    const executablePath = await puppeteer.executablePath();
+
     webClient = new Client({
       authStrategy: new LocalAuth({
         dataPath: process.env.WWEBJS_AUTH_PATH || "./.wwebjs_auth",
@@ -259,7 +261,7 @@ const initWebClient = () => {
 
       puppeteer: {
         headless: true,
-        executablePath: puppeteer.executablePath(),
+        executablePath,
         args: [
           "--no-sandbox",
           "--disable-setuid-sandbox",
