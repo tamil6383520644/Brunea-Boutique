@@ -246,6 +246,12 @@ const initWebClient = () => {
 
     const executablePath = await puppeteer.executablePath();
 
+    console.log("[whatsapp-web] Chrome path:", executablePath);
+    console.log(
+      "[whatsapp-web] Chrome exists:",
+      require("fs").existsSync(executablePath),
+    );
+
     webClient = new Client({
       authStrategy: new LocalAuth({
         dataPath: process.env.WWEBJS_AUTH_PATH || "./.wwebjs_auth",
