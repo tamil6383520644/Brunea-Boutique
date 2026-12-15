@@ -247,8 +247,20 @@ const initWebClient = () => {
       authStrategy: new LocalAuth({
         dataPath: process.env.WWEBJS_AUTH_PATH || "./.wwebjs_auth",
       }),
+      // puppeteer: {
+      //   headless: true,
+      //   args: [
+      //     "--no-sandbox",
+      //     "--disable-setuid-sandbox",
+      //     "--disable-dev-shm-usage",
+      //   ],
+      // },
+
       puppeteer: {
         headless: true,
+        executablePath:
+          process.env.PUPPETEER_EXECUTABLE_PATH ||
+          "/opt/render/.cache/puppeteer/chrome/linux-146.0.7680.31/chrome-linux64/chrome",
         args: [
           "--no-sandbox",
           "--disable-setuid-sandbox",
