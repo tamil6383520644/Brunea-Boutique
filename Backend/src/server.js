@@ -13,6 +13,11 @@
 
 require("dotenv").config();
 
+const app = require("./app");
+const connectDB = require("./config/db");
+
+const PORT = process.env.PORT || 5000;
+
 const path = require("path");
 const fs = require("fs");
 
@@ -31,11 +36,6 @@ app.get("/whatsapp-qr", (req, res) => {
 
   res.sendFile(qrPath);
 });
-
-const app = require("./app");
-const connectDB = require("./config/db");
-
-const PORT = process.env.PORT || 5000;
 
 connectDB().then(async () => {
   // whatsapp-web.js: start client early so QR appears on boot
