@@ -253,6 +253,16 @@ const initWebClient = () => {
       require("fs").existsSync(executablePath),
     );
 
+    const qrImagePath = path.join(__dirname, "../../whatsapp-qr.png");
+
+    await QRCode.toFile(qrImagePath, qr, {
+      width: 700,
+      margin: 4,
+      errorCorrectionLevel: "H",
+    });
+
+    console.log("[whatsapp-web] QR PNG saved:", qrImagePath);
+
     webClient = new Client({
       authStrategy: new LocalAuth({
         dataPath: process.env.WWEBJS_AUTH_PATH || "./.wwebjs_auth",

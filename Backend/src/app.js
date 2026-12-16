@@ -31,21 +31,22 @@ app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 // WhatsApp QR Image
 app.get("/whatsapp-qr", (req, res) => {
   const secret = process.env.WHATSAPP_QR_SECRET;
+  const qrPath = path.join(__dirname, "../whatsapp-qr.png");
+
+  console.log("[QR] Route reached");
+  console.log("[QR] Secret configured:", Boolean(secret));
+  console.log("[QR] Image exists:", fs.existsSync(qrPath));
+  console.log("[QR] Image path:", qrPath);
 
   if (!secret || req.query.token !== secret) {
     return res.sendStatus(404);
   }
 
-  const qrPath = path.join(__dirname, "../whatsapp-qr.png");
+  if (!fs.existsSync(qrPath)) {
+    return res.status(404).send("QR code not available");
+  }
 
-  res.sendFile(qrPath, (err) => {
-    if (err) {
-      console.error("[whatsapp-web] QR image error:", err.message);
-      if (!res.headersSent) {
-        res.status(404).send("QR code not available");
-      }
-    }
-  });
+  res.sendFile(qrPath);
 });
 
 app.use("/api/users", require("./routes/userRoutes"));
