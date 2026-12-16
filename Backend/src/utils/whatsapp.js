@@ -245,37 +245,20 @@ const initWebClient = () => {
     const QRCode = require("qrcode");
     const puppeteer = require("puppeteer");
     const path = require("path");
+    const fs = require("fs");
 
     const executablePath = await puppeteer.executablePath();
 
     console.log("[whatsapp-web] Chrome path:", executablePath);
-    console.log(
-      "[whatsapp-web] Chrome exists:",
-      require("fs").existsSync(executablePath),
-    );
+    console.log("[whatsapp-web] Chrome exists:", fs.existsSync(executablePath));
 
+    // QR image will be saved in Backend/whatsapp-qr.png
     const qrImagePath = path.join(__dirname, "../../whatsapp-qr.png");
-
-    await QRCode.toFile(qrImagePath, qr, {
-      width: 700,
-      margin: 4,
-      errorCorrectionLevel: "H",
-    });
-
-    console.log("[whatsapp-web] QR PNG saved:", qrImagePath);
 
     webClient = new Client({
       authStrategy: new LocalAuth({
         dataPath: process.env.WWEBJS_AUTH_PATH || "./.wwebjs_auth",
       }),
-      // puppeteer: {
-      //   headless: true,
-      //   args: [
-      //     "--no-sandbox",
-      //     "--disable-setuid-sandbox",
-      //     "--disable-dev-shm-usage",
-      //   ],
-      // },
 
       puppeteer: {
         headless: true,
@@ -288,13 +271,7 @@ const initWebClient = () => {
       },
     });
 
-    // webClient.on("qr", (qr) => {
-    //   console.log(
-    //     "\n[whatsapp-web] Scan this QR with your phone WhatsApp → Linked Devices:\n",
-    //   );
-    //   qrcode.generate(qr, { small: true });
-    // });
-
+    // Generate QR only when WhatsApp provides the QR value
     webClient.on("qr", async (qr) => {
       console.log(
         "\n[whatsapp-web] Scan this QR with your phone WhatsApp → Linked Devices:\n",
@@ -303,8 +280,6 @@ const initWebClient = () => {
       qrcode.generate(qr, { small: true });
 
       try {
-        const qrImagePath = path.join(__dirname, "../../whatsapp-qr.png");
-
         await QRCode.toFile(qrImagePath, qr, {
           width: 700,
           margin: 4,
@@ -337,7 +312,9 @@ const initWebClient = () => {
     });
 
     console.log("[whatsapp-web] Starting browser initialization...");
+
     await webClient.initialize();
+
     return webClient;
   })();
 
