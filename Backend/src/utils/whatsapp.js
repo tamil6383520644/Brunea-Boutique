@@ -244,6 +244,7 @@ const initWebClient = () => {
     const qrcode = require("qrcode-terminal");
     const QRCode = require("qrcode");
     const puppeteer = require("puppeteer");
+    const path = require("path");
 
     const executablePath = await puppeteer.executablePath();
 
