@@ -761,9 +761,9 @@ import Logo from '../../assets/images/logo-2.png';
 
 const COMPANY = {
   name: 'BRUNEA BOUTIQUE HOUSE',
-  address: '123, Main Road, Salem, Tamil Nadu - 636001',
+  address: '12/147, Mariamman kovil street, S.Nattamangalam, Salem Tamilnadu - 636010',
   phone: '+91 63800 28614',
-  email: 'support@brunea.com',
+  email: 'bruneafashion@gmail.com',
 };
 
 const Invoicebill = () => {
