@@ -37,6 +37,8 @@ export const TestimonialsPage = lazy(() => import('src/pages/testimonials'));
 export const PreRegisterItemsPage = lazy(() => import('src/pages/pre-register-items'));
 export const PreRegisterItemDetailsPage = lazy(() => import('src/pages/pre-register-item-details'));
 export const PreRegistrationsPage = lazy(() => import('src/pages/pre-registrations'));
+
+export const OrderInvoicePage = lazy(() => import('src/sections/order/Invoicebill'));
 export const Page404 = lazy(() => import('src/pages/page-not-found'));
 
 const renderFallback = () => (
@@ -102,6 +104,17 @@ export const routesSection: RouteObject[] = [
       { path: 'pre-register-items/:id', element: <PreRegisterItemDetailsPage /> },
       { path: 'pre-registrations', element: <PreRegistrationsPage /> },
     ],
+  },
+  // Invoice without Sidebar and Navbar
+  {
+    path: 'orders/:id/invoice',
+    element: (
+      <AuthGuard>
+        <Suspense fallback={renderFallback()}>
+          <OrderInvoicePage />
+        </Suspense>
+      </AuthGuard>
+    ),
   },
   {
     path: 'sign-in',

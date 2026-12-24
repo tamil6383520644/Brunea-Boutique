@@ -23,7 +23,7 @@
     "strictNullChecks": true
   },
   // Only the admin panel is TypeScript; the website (src/*.jsx) is plain JavaScript.
-  "include": ["src/admin"],
+  "include": ["src/admin", "../Admin/src/sections/order/Invoicebill.jsx"],
   "exclude": ["node_modules"],
   "references": [
     {

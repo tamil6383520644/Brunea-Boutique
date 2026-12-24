@@ -99,7 +99,6 @@ export default function App() {
                   <Route path="/reset-password" element={withMainLayout(ResetPassword)} />
 
                   {/* /admin/* is the admin panel: its own page of this project (admin/index.html), not a route here. */}
-
                   <Route path="*" element={withMainLayout(NotFound)} />
                 </Routes>
               </Suspense>

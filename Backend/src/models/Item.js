@@ -1,6 +1,6 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
-const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
+const SIZES = ["XS", "S", "M", "L", "XL", "XXL", "XXXL", "FREE SIZE"];
 
 const imageSchema = new mongoose.Schema(
   {
@@ -8,7 +8,7 @@ const imageSchema = new mongoose.Schema(
     is_primary: { type: Boolean, default: false },
     alt: String,
   },
-  { _id: false }
+  { _id: false },
 );
 
 const sizeStockSchema = new mongoose.Schema(
@@ -17,7 +17,7 @@ const sizeStockSchema = new mongoose.Schema(
     stock: { type: Number, default: 0, min: 0 },
     sku: String,
   },
-  { _id: false }
+  { _id: false },
 );
 
 const variantSchema = new mongoose.Schema(
@@ -27,22 +27,30 @@ const variantSchema = new mongoose.Schema(
     images: [imageSchema],
     sizes: [sizeStockSchema],
   },
-  { _id: false }
+  { _id: false },
 );
 
 const itemSchema = new mongoose.Schema(
   {
-    category_id: { type: mongoose.Schema.Types.ObjectId, ref: 'Category', required: true },
-    collection_id: { type: mongoose.Schema.Types.ObjectId, ref: 'Collection' },
-    material_id: { type: mongoose.Schema.Types.ObjectId, ref: 'Material', required: true },
+    category_id: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Category",
+      required: true,
+    },
+    collection_id: { type: mongoose.Schema.Types.ObjectId, ref: "Collection" },
+    material_id: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Material",
+      required: true,
+    },
 
     title_name: { type: String, required: true, trim: true },
     description: { type: String, required: true },
     fit: String,
     availability: {
       type: String,
-      enum: ['in_stock', 'made_to_order', 'out_of_stock'],
-      default: 'in_stock',
+      enum: ["in_stock", "made_to_order", "out_of_stock"],
+      default: "in_stock",
     },
 
     // Pricing (prices are GST-inclusive)
@@ -61,27 +69,36 @@ const itemSchema = new mongoose.Schema(
 
     is_active: { type: Boolean, default: true },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
-itemSchema.index({ title_name: 'text', description: 'text' });
+itemSchema.index({ title_name: "text", description: "text" });
 itemSchema.index({ category_id: 1, is_active: 1 });
 
-itemSchema.pre('validate', function () {
-  if (this.mrp != null && this.selling_price != null && this.selling_price > this.mrp) {
-    this.invalidate('selling_price', 'selling_price cannot be greater than mrp');
+itemSchema.pre("validate", function () {
+  if (
+    this.mrp != null &&
+    this.selling_price != null &&
+    this.selling_price > this.mrp
+  ) {
+    this.invalidate(
+      "selling_price",
+      "selling_price cannot be greater than mrp",
+    );
   }
   const colors = this.variants.map((v) => v.color.toLowerCase());
   if (new Set(colors).size !== colors.length) {
-    this.invalidate('variants', 'Each variant must have a unique color');
+    this.invalidate("variants", "Each variant must have a unique color");
   }
 });
 
-itemSchema.pre('save', function () {
+itemSchema.pre("save", function () {
   // Discount fields
   if (this.mrp && this.selling_price != null) {
     this.discount_amount = this.mrp - this.selling_price;
-    this.discount_percentage = Math.round((this.discount_amount / this.mrp) * 100);
+    this.discount_percentage = Math.round(
+      (this.discount_amount / this.mrp) * 100,
+    );
     this.is_on_discount = this.discount_amount > 0;
   }
 
@@ -91,9 +108,12 @@ itemSchema.pre('save', function () {
     const sizes = new Set(sized.flatMap((v) => v.sizes.map((s) => s.size)));
     this.available_sizes = SIZES.filter((s) => sizes.has(s));
 
-    if (this.availability !== 'made_to_order') {
-      const total = sized.reduce((sum, v) => sum + v.sizes.reduce((n, s) => n + s.stock, 0), 0);
-      this.availability = total > 0 ? 'in_stock' : 'out_of_stock';
+    if (this.availability !== "made_to_order") {
+      const total = sized.reduce(
+        (sum, v) => sum + v.sizes.reduce((n, s) => n + s.stock, 0),
+        0,
+      );
+      this.availability = total > 0 ? "in_stock" : "out_of_stock";
     }
   }
 });
@@ -121,4 +141,4 @@ itemSchema.statics.refreshAvailability = async function (ids) {
 
 itemSchema.statics.SIZES = SIZES;
 
-module.exports = mongoose.model('Item', itemSchema);
+module.exports = mongoose.model("Item", itemSchema);

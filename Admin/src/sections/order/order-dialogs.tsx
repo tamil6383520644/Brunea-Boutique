@@ -3,6 +3,7 @@ import type { ApiOrder, ApiPayment, OrderStatus, ApiDelivery } from 'src/service
 import * as z from 'zod';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import Box from '@mui/material/Box';
@@ -239,6 +240,7 @@ export function DeliveryDialog({
       note: '',
     },
   });
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!open) return;
@@ -252,6 +254,24 @@ export function DeliveryDialog({
     });
   }, [open, delivery, methods]);
 
+  // const onSubmit = methods.handleSubmit(async (data) => {
+  //   try {
+  //     await orderService.updateDelivery(orderId, {
+  //       status: data.status,
+  //       courier_name: data.courier_name.trim(),
+  //       tracking_id: data.tracking_id.trim(),
+  //       estimated_delivery_date: data.estimated_delivery_date,
+  //       location: data.location.trim() || undefined,
+  //       note: data.note.trim() || undefined,
+  //     });
+  //     toast.success('Delivery updated');
+  //     onDone();
+  //     onClose();
+  //   } catch (error) {
+  //     toast.error(getErrorMessage(error));
+  //   }
+  // });
+
   const onSubmit = methods.handleSubmit(async (data) => {
     try {
       await orderService.updateDelivery(orderId, {
@@ -262,9 +282,16 @@ export function DeliveryDialog({
         location: data.location.trim() || undefined,
         note: data.note.trim() || undefined,
       });
+
       toast.success('Delivery updated');
+
       onDone();
       onClose();
+
+      // Navigate only when delivery changes to packed
+      if (delivery.status !== 'packed' && data.status === 'packed') {
+        navigate(`/orders/${orderId}/invoice`);
+      }
     } catch (error) {
       toast.error(getErrorMessage(error));
     }

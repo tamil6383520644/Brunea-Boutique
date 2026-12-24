@@ -364,23 +364,49 @@ export default function Checkout() {
                           payment.
                         </p>
 
-                        {/* UPI ID with Copy Button */}
-                        <div className="upi-id-section mx-auto">
-                          <span className="upi-id-label">UPI ID</span>
+                        <div className="align-items-center justify-content-center">
+                          {/* UPI ID with Copy Button */}
+                          <div className="upi-id-section mx-auto">
+                            <span className="upi-id-label">UPI ID</span>
 
-                          <div className="upi-id-box">
-                            <span className="upi-id-value">{UPI_ID}</span>
+                            <div className="upi-id-box">
+                              <span className="upi-id-value">{UPI_ID}</span>
 
-                            <button
-                              type="button"
-                              className="upi-copy-btn"
-                              onClick={handleCopyUPI}
-                              aria-label="Copy UPI ID"
-                              title="Copy UPI ID"
-                            >
-                              <i className={`bi ${upiCopied ? 'bi-check2' : 'bi-copy'}`}></i>
-                              <span>{upiCopied ? 'Copied' : 'Copy'}</span>
-                            </button>
+                              <button
+                                type="button"
+                                className="upi-copy-btn"
+                                onClick={handleCopyUPI}
+                                aria-label="Copy UPI ID"
+                                title="Copy UPI ID"
+                              >
+                                <i className={`bi ${upiCopied ? 'bi-check2' : 'bi-copy'}`}></i>
+                                <span>{upiCopied ? 'Copied' : 'Copy'}</span>
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Tamil Payment Instruction */}
+                          <div
+                            className="mt-3 p-3 rounded-3 text-center"
+                            style={{
+                              backgroundColor: 'rgba(40, 167, 69, 0.08)',
+                              border: '1px solid rgba(40, 167, 69, 0.25)',
+                            }}
+                          >
+                            <p className="mb-0 text-dark small">
+                              <i className="bi bi-whatsapp text-success me-2"></i>
+                              நீங்கள் பணம் செலுத்தியவுடன், பணம் செலுத்தியதற்கான
+                              ஸ்கிரீன்ஷாட்(Screenshot)-ஐ{' '}
+                              <a
+                                href="https://wa.me/916380028614"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="whatsapp-number fw-bold"
+                              >
+                                6380028614
+                              </a>{' '}
+                              என்ற எண்ணிற்கு வாட்ஸாப்(WhatsApp) மூலம் அனுப்பவும்.
+                            </p>
                           </div>
                         </div>
 

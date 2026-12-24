@@ -119,4 +119,4 @@ export const AVAILABILITY_OPTIONS: { value: ItemAvailability; label: string }[] 
   { value: 'out_of_stock', label: 'Out of stock' },
 ];
 
-export const SIZE_OPTIONS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'] as const;
+export const SIZE_OPTIONS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL', 'FREE SIZE'] as const;
